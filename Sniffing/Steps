@@ -1,0 +1,24 @@
+1. Install CAN lib
+sudo apt update
+sudo apt install can-utils
+
+2. Turn Up the CAN
+sudo ip link set can0 up type can bitrate 500000
+
+Do the below step to bring the interface down before changing the baud rate
+sudo ip link set can0 down
+
+3. Dump the CAN frames
+candump can0
+
+to log those in text files
+candump -t a can0 > baseline.txt
+candump -t a can0 > stimulus.txt
+
+4. To Sniff Live
+cansniffer -c can0
+1. Silence Background Noise (#): Let the bus run idle for a few seconds, then type # and hit Enter. This "notches" (ignores) constantly changing bytes like alive counters and checksums so they stop flashing red.
+2. Trigger Your Action: Press the physical button, turn the knob, or trigger the event you are investigating. Only the newly changing bytes will light up in red.
+3. Clear Notches (*): Type * and hit Enter to reset all notched bits and see all changes again.
+4. Hide Noisy IDs (-ID): Type -245 and hit Enter to remove ID 0x245 from the screen (use +245 to bring it back).
+
